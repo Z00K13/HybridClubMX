@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Club | Amigos y Running</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <a href="#" onclick="if(!document.getElementById('admin-view').classList.contains('hidden')){ toggleAdminPanel(); } window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="logo-link">
+            <img src="logo.png" alt="Hybrid Club" class="nav-logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about" class="hover-underline">Filosofía</a></li>
+            <li><a href="#events" class="hover-underline">Eventos</a></li>
+            <li><button class="nav-btn modern-btn outline" onclick="toggleAdminPanel()">
+                <span>Portal Admin</span>
+            </button></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main id="public-view">
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="solid-text">UNA</span> <span class="outline-text">COMUNIDAD,</span><br>
+                    <span class="solid-text text-gradient">MÚLTIPLES DISCIPLINAS.</span>
+                </h1>
+                <div class="hero-subtitle">
+                    <p>Somos una comunidad que nace de una idea simple: cuando nos movemos juntos, crecemos juntos.</p>
+                    <p>En Hybrid Club MX reunimos a personas con ganas de activarse, reconectar con ellas mismas y con los demás. Nos mueve la energía colectiva y la intención de construir experiencias que inspiren hábitos más sanos, conexiones más reales y una comunidad segura.</p>
+                    <p>No importa si corres tu primer kilómetro, si practicas yoga desde hace años o si apenas estás explorando nuevas formas de bienestar: este espacio es para ti.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="#events" class="modern-btn primary glow-btn">
+                        <span>PRÓXIMAS SALIDAS</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="image-wrapper">
+                    <div class="floating-stat stat-1 glass-card">
+                        <span class="stat-num">+5K</span>
+                        <span class="stat-label">Corredores Casuales</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span class="ticker-item">SUMANDO KILÓMETROS //</span>
+                <span class="ticker-item">VIBRA INCREÍBLE //</span>
+                <span class="ticker-item">BUENOS AMIGOS //</span>
+                <span class="ticker-item">TODOS LOS RITMOS //</span>
+                <span class="ticker-item">SUMANDO KILÓMETROS //</span>
+                <span class="ticker-item">VIBRA INCREÍBLE //</span>
+                <span class="ticker-item">BUENOS AMIGOS //</span>
+                <span class="ticker-item">TODOS LOS RITMOS //</span>
+            </div>
+        </div>
+
+        <section id="about" class="bento-section">
+            <div class="section-header">
+                <h2>MÁS QUE <span class="text-gradient">CORRER</span></h2>
+                <p>No somos atletas de élite ni buscamos romper récords. Venimos a disfrutar del camino, hacer amigos y mantenernos activos.</p>
+            </div>
+            
+            <div class="bento-grid">
+                <div class="bento-card bento-large glass-card">
+                    <div class="card-inner">
+                        <h3>Ambiente Relajado</h3>
+                        <p>Diseñamos rutas tranquilas por la ciudad donde siempre hay alguien con quien platicar mientras trotas. ¡Todos los ritmos son bienvenidos!</p>
+                        <div class="bento-img img-urban"></div>
+                    </div>
+                </div>
+                <div class="bento-card glass-card">
+                    <div class="card-inner">
+                        <div class="icon-circle"></div>
+                        <h3>Comunidad Increíble</h3>
+                        <p>Después de cada carrera nos quedamos a desayunar o convivir. Lo mejor del club es su gente.</p>
+                    </div>
+                </div>
+                <div class="bento-card glass-card black-card">
+                    <div class="card-inner">
+                        <h2 class="text-gradient">100%</h2>
+                        <p>Pura buena vibra y compañerismo en cada kilómetro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="events-section">
+            <div class="section-header center">
+                <h2>CALENDARIO DE <span class="text-gradient">SALIDAS</span></h2>
+                <p>Únete a nuestra próxima trotada. ¡La inscripción es gratis y abierta para todos!</p>
+            </div>
+            <div class="events-grid" id="events-container">
+            </div>
+        </section>
+    </main>
+
+    <main id="admin-view" class="hidden">
+        <section class="admin-header glass-card">
+            <div>
+                <h2>PANEL DE <span class="text-gradient">ADMINISTRADOR</span></h2>
+                <p class="subtitle">Gestiona los eventos del club</p>
+            </div>
+            <button class="nav-btn modern-btn outline" onclick="toggleAdminPanel()">
+                <span>← Volver al Sitio</span>
+            </button>
+        </section>
+
+        <section class="admin-dashboard">
+            <div class="admin-panel-card glass-card">
+                <div class="panel-header">
+                    <div class="pulse-dot"></div>
+                    <h3>AGREGAR NUEVA CARRERA O SALIDA</h3>
+                </div>
+                <form id="create-event-form" class="modern-form">
+                    <div class="input-grid">
+                        <div class="form-group">
+                            <label>Nombre del Evento</label>
+                            <input type="text" id="event-title" required placeholder="Ej: Trote Dominical 5K">
+                        </div>
+                        <div class="form-group">
+                            <label>Distancia</label>
+                            <input type="text" id="event-distance" required placeholder="Ej: 5K, 10K, Medio Maratón">
+                        </div>
+                    </div>
+                    <div class="input-grid">
+                        <div class="form-group">
+                            <label>Fecha y Hora</label>
+                            <input type="datetime-local" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Punto de Encuentro</label>
+                            <input type="text" id="event-location" required placeholder="Ej: Entrada del Parque Central">
+                        </div>
+                    </div>
+                    <button type="submit" class="modern-btn primary w-full mt-4">
+                        <span>CREAR EVENTO</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="admin-panel-card glass-card table-wrapper">
+                <h3>LISTADOS DE PARTICIPANTES</h3>
+                <div class="table-container">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>EVENTO</th>
+                                <th>FECHA</th>
+                                <th>REGISTROS</th>
+                                <th>DESCARGAS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="registration-modal" class="modal-backdrop hidden">
+        <div class="modal-glass">
+            <button class="modal-close" aria-label="Cerrar">✕</button>
+            <div class="modal-header">
+                <span class="badge-pill green">INSCRIPCIÓN ABIERTA</span>
+                <h2>ÚNETE A LA <span class="text-gradient">CARRERA</span></h2>
+                <p id="modal-event-name" class="event-target-name">Cargando...</p>
+            </div>
+            
+            <form id="registration-form" class="modern-form">
+                <input type="hidden" id="reg-event-id">
+                <div class="form-group">
+                    <label>Tu Nombre</label>
+                    <input type="text" id="reg-name" placeholder="Tu nombre completo" required>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono o WhatsApp</label>
+                        <input type="tel" id="reg-phone" placeholder="A 10 dígitos" required>
+                    </div>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="reg-category" required>
+                            <option value="" disabled selected>Selecciona tu categoría</option>
+                            <option value="Libre (18-29)">Libre (18-29)</option>
+                            <option value="Submaster (30-39)">Submaster (30-39)</option>
+                            <option value="Master (40-49)">Master (40-49)</option>
+                            <option value="Veteranos (50+)">Veteranos (50+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Talla de Playera</label>
+                        <select id="reg-tshirt" required>
+                            <option value="" disabled selected>Elige talla</option>
+                            <option value="S">Chica (S)</option>
+                            <option value="M">Mediana (M)</option>
+                            <option value="L">Grande (L)</option>
+                            <option value="XL">Extra Grande (XL)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="modern-btn primary w-full mt-4 glow-btn">
+                    <span>CONFIRMAR ASISTENCIA</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-glass">
+        <div class="toast-icon">✓</div>
+        <div class="toast-msg">Notificación</div>
+    </div>
+
+    <footer class="glass-footer">
+        <div class="footer-inner">
+            <a href="#" onclick="if(!document.getElementById('admin-view').classList.contains('hidden')){ toggleAdminPanel(); } window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="logo-link">
+                <img src="logo.png" alt="Hybrid Club" class="footer-logo">
+            </a>
+            <p>© 2026 Hybrid Club. Corremos para divertirnos.</p>
+            <a href="#" class="logo-link">
+                <img src="partner-logo.png" alt="Maria Bonita Cafetería" class="partner-logo-img">
+            </a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
